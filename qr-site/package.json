@@ -1,0 +1,12 @@
+{
+  "name": "akkurt-qr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Akkurt QR: satış sitesi, dinamik QR yönlendirme sunucusu ve kullanıcı paneli",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "admin": "node --disable-warning=ExperimentalWarning admin.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

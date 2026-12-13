@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akkurt QR panel</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3cff'/%3E%3Cpath d='M6 6h8v8H6zM18 6h8v8h-8zM6 18h8v8H6z' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M19 19h3v3h-3zM23 23h3v3h-3z' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body class="pn">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M6.5 6.5h7v7h-7zM18.5 6.5h7v7h-7zM6.5 18.5h7v7h-7z" fill="none" stroke="#1f3cff" stroke-width="2.6"/><path d="M19 19h3v3h-3zM23 23h3v3h-3z" fill="#ff5a36"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><svg aria-hidden="true"><use href="#mark"/></svg>Akkurt QR</a>
+    <div class="pn-user" id="user" hidden>
+      <span id="userEmail"></span>
+      <button type="button" class="btn ghost sm" id="logout">Çıkış</button>
+    </div>
+  </div>
+</header>
+
+<main class="pn-main">
+  <p class="pn-boot" id="boot">Panel yükleniyor…</p>
+
+  <section class="pn-auth" id="auth" hidden>
+    <h1 id="authTitle">Giriş yapın</h1>
+    <div class="billing pn-switch" id="authTabs">
+      <button type="button" data-m="login" aria-pressed="true">Giriş yap</button>
+      <button type="button" data-m="signup" aria-pressed="false">Hesap aç</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="field"><label for="aEmail">E-posta</label><input id="aEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="aPass">Şifre</label><input id="aPass" type="password" autocomplete="current-password" minlength="8" required></div>
+      <p class="pn-err" id="authErr" aria-live="polite"></p>
+      <button class="btn hot" type="submit" id="authBtn">Giriş yap</button>
+    </form>
+    <p class="pn-hint" id="authHint">Hesap açınca 14 gün boyunca Pro planı ücretsiz kullanırsınız. Kredi kartı istemiyoruz.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="pn-head">
+      <h1>QR kodlarım</h1>
+      <div class="pn-plan" id="plan"></div>
+    </div>
+    <p class="pn-banner" id="expired" hidden>Planınızın süresi doldu. Dinamik kodlarınız silinmedi, şu an “etkin değil” sayfası gösteriyor. Planınızı yenilediğinizde aynı kodlar kaldığı yerden çalışır. <a href="/#fiyatlar">Planları gör</a></p>
+
+    <form class="pn-new" id="newForm" novalidate>
+      <h2>Yeni dinamik QR</h2>
+      <div class="field"><label for="nName">Ad</label><input id="nName" maxlength="80" placeholder="Örneğin: Masa menüsü"></div>
+      <div class="field"><label for="nTarget">Hedef adres</label><input id="nTarget" inputmode="url" autocomplete="off" placeholder="https://isletmeniz.com/menu" required></div>
+      <button class="btn hot" type="submit">Oluştur</button>
+      <p class="pn-err" id="newErr" aria-live="polite"></p>
+    </form>
+
+    <div class="pn-list" id="list"></div>
+
+    <section class="pn-stats" id="stats" hidden aria-live="polite"></section>
+  </section>
+</main>
+
+<div class="pn-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="qr-render.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

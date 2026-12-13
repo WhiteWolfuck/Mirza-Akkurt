@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akkurt QR</title>
+<meta name="claude:search" content="Akkurt QR için Türkçe satış sitesi: dinamik QR kod hizmetini tanıtan, tam sayfa bir açılış sayfası. Mavi kahraman bölümünde renk, şekil ve logo seçilebilen canlı bir QR kod oluşturucu, dinamik QR'ın nasıl çalıştığını gösteren etkileşimli akış, örnek tarama istatistikleri paneli, kullanım alanları, aylık ve yıllık fiyat planları, sık sorulan sorular ve kayıt formu var. QR kod oluşturucu SaaS, QR menü ve dijital kartvizit hizmeti sitesi.">
+<meta name="description" content="Dinamik QR kod oluşturun: bastıktan sonra da linki değiştirin, taramaları şehir ve cihaz bazında görün. Menü, kartvizit, Wi-Fi ve Google yorum QR'ları. Statik QR'lar ücretsiz.">
+<meta property="og:title" content="Akkurt QR: dinamik QR kod oluşturucu">
+<meta property="og:description" content="Bir kez basın, içeriği istediğiniz an değiştirin. Tarama istatistikleri, logo ve renkli QR tasarımı.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3cff'/%3E%3Cpath d='M6 6h8v8H6zM18 6h8v8h-8zM6 18h8v8H6z' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M19 19h3v3h-3zM23 23h3v3h-3z' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M6.5 6.5h7v7h-7zM18.5 6.5h7v7h-7zM6.5 18.5h7v7h-7z" fill="none" stroke="#1f3cff" stroke-width="2.6"/><path d="M19 19h3v3h-3zM23 23h3v3h-3z" fill="#ff5a36"/></symbol>
+  <symbol id="finder" viewBox="0 0 70 70"><path fill-rule="evenodd" fill="currentColor" d="M0 0h70v70H0zM10 10v50h50V10z"/><rect x="20" y="20" width="30" height="30" fill="currentColor"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><svg aria-hidden="true"><use href="#mark"/></svg>Akkurt QR</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menü</button>
+    <nav class="links" id="links">
+      <a href="#olustur">Oluşturucu</a>
+      <a href="#nasil">Dinamik QR</a>
+      <a href="#kullanim">Kullanım alanları</a>
+      <a href="#fiyatlar">Fiyatlar</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <div class="cta">
+      <a class="login" href="#kayit">Giriş</a>
+      <a class="btn hot sm" href="#kayit">Ücretsiz başla</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero band" id="olustur">
+  <svg class="deco a" aria-hidden="true"><use href="#finder"/></svg>
+  <svg class="deco b" aria-hidden="true"><use href="#finder"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>Bir kez basın, QR kodunuzun içeriğini istediğiniz an değiştirin</h1>
+      <p class="lead">Menü, kartvizit, Wi-Fi ya da kampanya linki için saniyeler içinde QR kod oluşturun. Dinamik kodlarda hedefi panelden değiştirin; kaç kişinin, ne zaman ve hangi şehirden taradığını görün.</p>
+      <div class="actions">
+        <a class="btn hot" href="#kayit">Ücretsiz hesap aç</a>
+        <a class="btn ghost" href="#fiyatlar">Fiyatları gör</a>
+      </div>
+      <ul class="ticks">
+        <li>Statik QR'lar her zaman ücretsiz</li>
+        <li>Kredi kartı gerekmez</li>
+        <li>Logo, renk ve şekil</li>
+      </ul>
+    </div>
+
+    <div class="gen" aria-label="QR kod oluşturucu">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div>
+        <div class="fields" id="fields"></div>
+        <div class="opts">
+          <div>
+            <div class="opt-label" id="colLbl">Renk</div>
+            <div class="row swatches" id="swatches" aria-labelledby="colLbl"></div>
+          </div>
+          <div class="row">
+            <div>
+              <div class="opt-label">Modül</div>
+              <div class="seg" id="shape">
+                <button type="button" data-v="square" aria-pressed="true">Kare</button>
+                <button type="button" data-v="round" aria-pressed="false">Yuvarlak</button>
+                <button type="button" data-v="dot" aria-pressed="false">Nokta</button>
+              </div>
+            </div>
+            <div>
+              <div class="opt-label">Köşe</div>
+              <div class="seg" id="eye">
+                <button type="button" data-v="square" aria-pressed="true">Kare</button>
+                <button type="button" data-v="round" aria-pressed="false">Oval</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <label class="file"><input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span id="logoName">Ortaya logo ekle</span></label>
+            <button type="button" class="linkish" id="logoClear" hidden>Logoyu kaldır</button>
+          </div>
+        </div>
+      </div>
+      <div class="out">
+        <div class="preview" id="preview" role="img" aria-label="Oluşturulan QR kod"></div>
+        <p class="note" id="note" aria-live="polite"></p>
+        <div class="dl">
+          <button type="button" class="btn ink" id="dlPng">PNG indir</button>
+          <button type="button" class="btn ghost" id="dlSvg">SVG indir</button>
+        </div>
+        <p class="upsell">Bu kod statik: içerik kodun içinde. Bastıktan sonra değiştirmek ve taramaları görmek için <a href="#nasil">dinamik QR</a> kullanın.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nasil">
+  <div class="wrap how">
+    <div>
+      <p class="kicker">Dinamik QR</p>
+      <h2>Kod aynı kalır, gittiği yer değişir</h2>
+      <p class="lead" style="margin-top:16px">Dinamik QR, size ait kısa bir linke yönlenir. Menünüz, fiyatınız ya da kampanyanız değiştiğinde yalnızca panelden hedefi güncellersiniz; masadaki stand, ambalaj ya da broşür olduğu gibi kalır.</p>
+      <div class="scroll">
+        <table class="cmp">
+          <thead><tr><th></th><th>Statik</th><th>Dinamik</th></tr></thead>
+          <tbody id="cmp"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="flow" aria-live="polite">
+      <div class="flow-row">
+        <div class="node qr" id="flowQr" aria-label="Basılı QR kod"></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><small>Kısa link (sabit)</small><b>qr.akkurtsoft.com/k7mq</b></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node target" id="target"><small>Hedef</small><b id="targetName">kis-menusu.pdf</b></div>
+      </div>
+      <div class="flow-ctl">
+        <p id="flowMsg">Masadaki QR <b>kış menüsünü</b> açıyor.</p>
+        <button type="button" class="btn hot sm" id="swap">Hedefi değiştir</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap panel-grid">
+    <div>
+      <p class="kicker">Panel</p>
+      <h2>Her taramayı görün, kampanyanızı ölçün</h2>
+      <ul class="feat">
+        <li><b>Tarama istatistikleri</b><span>Günlük tarama sayısı, şehir, cihaz ve saat dağılımı.</span></li>
+        <li><b>Hedefi anında değiştirin</b><span>Yanlış link, eski fiyat ya da biten kampanya artık yeniden baskı demek değil.</span></li>
+        <li><b>Hazır sayfalar</b><span>QR menü, dijital kartvizit ve link listesi sayfalarını panelden hazırlayın.</span></li>
+        <li><b>Toplu oluşturma</b><span>CSV yükleyin; yüzlerce masa, ürün ya da şube için kodları tek seferde alın.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="app" aria-label="Panel önizlemesi">
+        <div class="app-bar"><i></i><i></i><i></i><span>Panel · QR kodlarım</span></div>
+        <div class="app-body">
+          <div class="app-side" id="qrList"></div>
+          <div class="app-main">
+            <div class="app-top">
+              <div><small>Masa menüsü · son 14 gün</small><div class="big" id="total"></div></div>
+              <div class="up" id="trend"></div>
+            </div>
+            <div>
+              <div class="bars" id="bars"></div>
+              <div class="bars-x"><span>14 gün önce</span><span>Bugün</span></div>
+            </div>
+            <div class="app-split">
+              <div><h4>Şehir</h4><div id="cities"></div></div>
+              <div><h4>Cihaz</h4><div id="devices"></div></div>
+            </div>
+            <div class="dest"><span>Hedef: https://ornek-kafe.com/menu/kis</span><button type="button" tabindex="-1">Değiştir</button></div>
+          </div>
+        </div>
+      </div>
+      <p class="sample">Önizlemedeki rakamlar örnek veridir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kullanim">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Kullanım alanları</p>
+      <h2>Basılı her yüzeyi tıklanabilir yapın</h2>
+    </div>
+    <div class="uses" id="uses"></div>
+  </div>
+</section>
+
+<section class="band price-band" id="fiyatlar">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Fiyatlar</p>
+      <h2>Ücretsiz başlayın, büyüdükçe yükseltin</h2>
+      <p class="lead">Tüm ücretli planlarda dinamik QR, tarama istatistikleri ve istediğiniz zaman iptal.</p>
+    </div>
+    <div class="billing" id="billing">
+      <button type="button" data-v="m" aria-pressed="true">Aylık</button>
+      <button type="button" data-v="y" aria-pressed="false">Yıllık<em>2 ay bedava</em></button>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="vat">Fiyatlara KDV dahil değildir. Kurumsal ve toplu baskı teklifleri için bizimle iletişime geçin.</p>
+  </div>
+</section>
+
+<section class="band" id="sss">
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      <p class="kicker">Sık sorulan sorular</p>
+      <h2>Aklınıza takılanlar</h2>
+    </div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band signup" id="kayit">
+  <svg class="deco a" aria-hidden="true"><use href="#finder"/></svg>
+  <div class="wrap">
+    <div>
+      <h2>İlk dinamik QR kodunuz iki dakika uzakta</h2>
+      <p class="lead">E-postanızla hesap açın, 14 gün boyunca Pro planı ücretsiz deneyin. Kredi kartı istemiyoruz.</p>
+    </div>
+    <form class="sform" id="sform" novalidate>
+      <label for="email" class="sr">E-posta adresiniz</label>
+      <input type="email" id="email" name="email" placeholder="ornek@isletmeniz.com" autocomplete="email" required>
+      <button class="btn hot" type="submit">Ücretsiz hesap aç</button>
+      <p class="smsg" id="smsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#"><svg aria-hidden="true"><use href="#mark"/></svg>Akkurt QR</a>
+        <p>Dinamik QR kod oluşturma, QR menü ve dijital kartvizit hizmeti. Bir Akkurt Soft ürünüdür.</p>
+      </div>
+      <div><h4>Ürün</h4><a href="#olustur">QR oluşturucu</a><a href="#nasil">Dinamik QR</a><a href="#fiyatlar">Fiyatlar</a><a href="#kullanim">Kullanım alanları</a></div>
+      <div><h4>Destek</h4><a href="#sss">Sık sorulan sorular</a><a href="#kayit">Hesap aç</a><a href="#kayit">Giriş yap</a></div>
+      <div><h4>Yasal</h4><a href="#">KVKK aydınlatma metni</a><a href="#">Gizlilik politikası</a><a href="#">Çerez politikası</a><a href="#">Mesafeli satış sözleşmesi</a></div>
+    </div>
+    <div class="copy"><span>© 2026 Akkurt Soft</span><span>QR Code, DENSO WAVE INCORPORATED'ın tescilli markasıdır.</span></div>
+  </div>
+</footer>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
